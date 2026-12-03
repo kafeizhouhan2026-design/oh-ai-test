@@ -1,12 +1,13 @@
-import { blank, button, field, node, objectFields } from './fields.mjs';
+import { blank, button, field, fieldLabel, node, objectFields, surfaceLabel } from './fields.mjs';
 import { CaseRepository } from './repository.mjs';
-import { validate, validateCase } from './validation.mjs';
+import { editorIssues } from './validation.mjs';
 import { newCase } from './migration.mjs';
 
 const view = document.querySelector('#view');
 const status = document.querySelector('#status');
 const imageName = 'MOCK_IMG_HANDOFF.png';
 const imagePath = './assets/' + imageName;
+const invalidCaseMessage = '病例未保存。请修正待修正问题后再次保存。';
 let repo;
 let schema;
 let samples;
@@ -60,6 +61,15 @@ function download(name, contents) {
 function section(title) {
   const panel = node('section');
   panel.append(node('h2', title));
+  return panel;
+}
+function collapsible(panel) {
+  const details = node('details', undefined, 'exam-module');
+  details.open = true;
+  const summary = node('summary');
+  summary.append(panel.firstElementChild);
+  details.append(summary, ...panel.childNodes);
+  panel.append(details);
   return panel;
 }
 const nextCaseNo = date => repo.nextCaseNo(date, samples.map(record => record.case_no));
@@ -161,10 +171,18 @@ async function list() {
 
 function toothChart(record, rule) {
   const panel = section('FDI 恒牙牙位图');
-  panel.append(node('p', '面对患者排列。深色为当前牙位，浅青为已录入牙位。'));
+  panel.dataset.module = 'teeth';
+  panel.append(node('p', '深色为当前牙位，浅青为已录入牙位。红色为待修正，黄色为待核实。'));
   const map = node('div');
   const editor = node('div');
   let selected;
+  const select = fdi => {
+    selected = fdi;
+    renderEditor();
+    for (const tile of map.querySelectorAll('[data-fdi]')) {
+      tile.setAttribute('aria-pressed', String(tile.dataset.fdi === fdi));
+    }
+  };
   const renderMap = () => {
     map.replaceChildren();
     for (const [arch, quadrants] of [['上颌', [[1, '右上'], [2, '左上']]], ['下颌', [[4, '右下'], [3, '左下']]]]) {
@@ -176,12 +194,7 @@ function toothChart(record, rule) {
         const positions = number === 1 || number === 4 ? [8,7,6,5,4,3,2,1] : [1,2,3,4,5,6,7,8];
         for (const position of positions) {
           const fdi = String(number * 10 + position);
-          const tile = button(fdi, () => {
-            selected = fdi;
-            renderMap();
-            renderEditor();
-            map.querySelector('[data-fdi="' + fdi + '"]').focus();
-          }, 'tooth' + (record.teeth.some(tooth => tooth.fdi_number === fdi) ? ' recorded' : ''));
+          const tile = button(fdi, () => select(fdi), 'tooth' + (record.teeth.some(tooth => tooth.fdi_number === fdi) ? ' recorded' : ''));
           tile.dataset.fdi = fdi;
           tile.setAttribute('aria-pressed', String(selected === fdi));
           grid.append(tile);
@@ -196,6 +209,7 @@ function toothChart(record, rule) {
     editor.replaceChildren();
     if (!selected) return;
     const tooth = record.teeth.find(item => item.fdi_number === selected);
+    editor.dataset.path = 'teeth.' + selected;
     editor.append(node('h3', '牙位 ' + selected));
     if (!tooth) {
       editor.append(button('开始记录牙位 ' + selected, () => {
@@ -234,6 +248,7 @@ function toothChart(record, rule) {
     const schemaCodes = surface.properties.surface_code.enum;
     const validCodes = schemaCodes.filter(code => /[1-3]$/.test(selected) ? code !== 'O' : code !== 'I');
     const surfacePanel = node('fieldset');
+    surfacePanel.dataset.path = 'teeth.' + selected + '.surfaces';
     surfacePanel.append(node('legend', '牙面'));
     const actions = node('div', undefined, 'surface-buttons');
     for (const code of validCodes) {
@@ -250,13 +265,15 @@ function toothChart(record, rule) {
       actions.append(tile);
     }
     surfacePanel.append(actions);
-    for (const item of tooth.surfaces ?? []) {
+    for (const [index, item] of (tooth.surfaces ?? []).entries()) {
       const card = node('fieldset');
+      card.dataset.path = surfacePanel.dataset.path + '.' + item.surface_code;
+      card.dataset.surfaceIndex = index;
       card.append(node('legend', '牙面 ' + item.surface_code),
         objectFields(surface, item, { path: 'teeth.' + selected + '.surfaces.' + item.surface_code, readOnly: ['surface_code'], omit: ['surface_code'] }),
         button('移除此牙面', () => {
           tooth.surfaces = tooth.surfaces.filter(candidate => candidate !== item);
-            renderEditor();
+          renderEditor();
           editor.querySelector('.surface-buttons button')?.focus();
         }));
       surfacePanel.append(card);
@@ -271,11 +288,12 @@ function toothChart(record, rule) {
   };
   renderMap();
   panel.append(map, editor);
-  return panel;
+  return { panel, select };
 }
 
 function images(oral) {
   const panel = section('模拟影像');
+  panel.dataset.path = 'oral_exam.imaging_image_ref';
   const preview = node('div');
   const label = node('label', undefined, 'field');
   const file = node('input');
@@ -322,6 +340,182 @@ function images(oral) {
   return panel;
 }
 
+const fdiOrder = ['18','17','16','15','14','13','12','11','21','22','23','24','25','26','27','28',
+  '48','47','46','45','44','43','42','41','31','32','33','34','35','36','37','38'];
+
+function issueLocation(issue, model) {
+  const raw = issue.path.replace(/^\$\.?/, '');
+  const toothMatch = /^teeth\[(\d+)\]/.exec(raw);
+  const tooth = toothMatch && model.teeth[Number(toothMatch[1])];
+  const fdi = tooth?.fdi_number;
+  const surfaceMatch = /\.surfaces\[(\d+)\]/.exec(raw);
+  const surfaceIndex = surfaceMatch ? Number(surfaceMatch[1]) : undefined;
+  const surface = tooth?.surfaces?.[surfaceIndex]?.surface_code;
+  let path = fdi ? raw.replace(toothMatch[0], 'teeth.' + fdi) : raw;
+  if (surface) path = path.replace(surfaceMatch[0], '.surfaces.' + surface);
+  if (surface && path.endsWith('.surface_code')) path = path.slice(0, -'.surface_code'.length);
+  const parts = path.split('.');
+  const module = parts[0];
+  const labels = [];
+  if (fdi) {
+    labels.push(fdi + ' 号牙');
+    parts.splice(0, 2);
+  } else if (module === 'oral_exam' || module === 'patient') {
+    labels.push(fieldLabel(parts.shift()));
+  }
+  for (const [index, part] of parts.entries()) {
+    const [, key, number] = /^([^[]+)(?:\[(\d+)\])?$/.exec(part) ?? [];
+    if (!key) continue;
+    if (surface && parts[index - 1] === 'surfaces') labels.push(surfaceLabel(surface));
+    else if (parts[index - 1] === 'sites') labels.push(fieldLabel(key) + '位点');
+    else labels.push(fieldLabel(key) + (number === undefined ? '' : '第 ' + (Number(number) + 1) + ' 项'));
+  }
+  const order = ({ patient: 1, oral_exam: path === 'oral_exam.imaging_image_ref' ? 4 : 2, teeth: 3,
+    follow_ups: 5 })[module.replace(/\[.*$/, '')] ?? 0;
+  let message = issue.message;
+  if (tooth?.tooth_status === 'MISSING' && message.startsWith('当前状态不允许')) {
+    message = '该牙位已标记为缺失。请核对牙齿状态，确认后再调整当前检查记录。';
+  }
+  if (surface && raw.endsWith('.surface_code')) {
+    message = '此牙面与牙位不符。请核对录入位置，按正确牙面记录。';
+  }
+  return { ...issue, message, schemaPath: issue.path, path, fdi, surfaceIndex, order,
+    label: labels.join(' › ') || '病例资料' };
+}
+
+function bindIssues(form, chart, schema, model, list, counts, summary) {
+  let previous = '';
+  const moduleFor = issue => {
+    if (issue.fdi || issue.order === 3) return chart.panel;
+    if (issue.order === 0) return form.querySelector('[data-module="base"]');
+    const root = issue.path.split(/[.[]/, 1)[0];
+    return form.querySelector('[data-path="' + (issue.order === 4 ? issue.path : root) + '"]')?.closest('section');
+  };
+  const targetFor = issue => {
+    const module = moduleFor(issue);
+    if (!module) return form;
+    const scope = issue.surfaceIndex === undefined ? module :
+      module.querySelector('[data-surface-index="' + issue.surfaceIndex + '"]') ?? module;
+    let path = issue.path;
+    const fields = [...scope.querySelectorAll('[data-path]')];
+    if (scope.dataset.path) fields.unshift(scope);
+    while (path) {
+      const exact = fields.find(field => field.dataset.path === path);
+      if (exact) return exact;
+      path = path.replace(/(?:\.[^.[]+|\[\d+\])$/, '');
+      if (path === issue.path || !/[.[]/.test(path)) break;
+    }
+    return module;
+  };
+  const fieldOrder = path => {
+    let rule = schema;
+    return path.slice(2).split(/[.\[\]]+/).filter(Boolean).map(part => {
+      if (rule?.items) {
+        rule = rule.items;
+        return Number(part);
+      }
+      const order = Object.keys(rule?.properties ?? {}).indexOf(part);
+      rule = rule?.properties?.[part];
+      return order;
+    });
+  };
+  const refresh = () => {
+    const issues = editorIssues(schema, model).map(issue => issueLocation(issue, model));
+    const order = new Map(issues.map(issue => [issue, fieldOrder(issue.schemaPath)]));
+    issues.sort((a, b) => {
+      const moduleOrder = a.order - b.order || fdiOrder.indexOf(a.fdi) - fdiOrder.indexOf(b.fdi);
+      if (moduleOrder) return moduleOrder;
+      const left = order.get(a);
+      const right = order.get(b);
+      for (let i = 0; i < Math.min(left.length, right.length); i++) {
+        if (left[i] !== right[i]) return left[i] - right[i];
+      }
+      return left.length - right.length;
+    });
+    for (const element of form.querySelectorAll('[data-issue-level]')) {
+      delete element.dataset.issueLevel;
+      element.removeAttribute('aria-invalid');
+      element.removeAttribute('aria-describedby');
+    }
+    for (const element of form.querySelectorAll('.field-issue')) element.remove();
+    const mark = (element, level) => {
+      if (element && element.dataset.issueLevel !== 'error') element.dataset.issueLevel = level;
+    };
+    const grouped = new Map();
+    const errors = issues.filter(issue => issue.severity === 'error').length;
+    for (const issue of issues) {
+      const module = moduleFor(issue);
+      mark(module, issue.severity);
+      const jump = () => {
+        if (issue.fdi) chart.select(issue.fdi);
+        refresh();
+        const target = targetFor(issue);
+        for (let parent = target; parent && parent !== form; parent = parent.parentElement) {
+          if (parent.tagName === 'DETAILS') parent.open = true;
+        }
+        const focus = target.matches('input,select,textarea') ? target :
+          target.querySelector('input,select,textarea,button');
+        if (focus) focus.focus({ preventScroll: true });
+        else {
+          target.tabIndex = -1;
+          target.focus({ preventScroll: true });
+        }
+        target.scrollIntoView({ block: 'center', inline: 'nearest' });
+      };
+      issue.jump = jump;
+      const target = targetFor(issue);
+      if (issue.fdi && target.dataset.path !== 'teeth.' + issue.fdi &&
+          !target.dataset.path?.startsWith('teeth.' + issue.fdi + '.')) continue;
+      if (!grouped.has(target)) grouped.set(target, []);
+      grouped.get(target).push(issue);
+    }
+    for (const [index, [target, entries]] of [...grouped].entries()) {
+      const error = entries.some(issue => issue.severity === 'error');
+      const level = error ? 'error' : 'warning';
+      const note = node('p', entries.map(issue => issue.message).join('\n'), 'field-issue');
+      note.id = 'clinical-issue-' + index;
+      note.dataset.issueLevel = level;
+      const control = target.matches('input,select,textarea');
+      const box = control ? target.closest('.field') : target;
+      mark(box, level);
+      mark(target, level);
+      target.setAttribute('aria-describedby', note.id);
+      if (error) target.setAttribute('aria-invalid', 'true');
+      box.append(note);
+    }
+    for (const tile of chart.panel.querySelectorAll('[data-fdi]')) {
+      const toothIssues = issues.filter(issue => issue.fdi === tile.dataset.fdi);
+      const toothErrors = toothIssues.filter(issue => issue.severity === 'error').length;
+      const warnings = toothIssues.length - toothErrors;
+      if (toothIssues.length) mark(tile, toothErrors ? 'error' : 'warning');
+      const badge = [toothErrors ? '!' + toothErrors : '', warnings ? '⚠' + warnings : ''].filter(Boolean).join(' ');
+      const label = tile.dataset.fdi + ' 号牙' + (badge ? '，' + toothErrors + ' 项待修正，' + warnings + ' 项待核实' : '');
+      if (tile.getAttribute('aria-label') !== label) {
+        tile.setAttribute('aria-label', label);
+        tile.replaceChildren(tile.dataset.fdi);
+        if (badge) tile.append(node('span', badge, 'tooth-issue-count'));
+      }
+    }
+    const signature = JSON.stringify(issues);
+    if (signature !== previous) {
+      previous = signature;
+      counts.textContent = '待修正 ' + errors + ' 项 · 待核实 ' + (issues.length - errors) + ' 项';
+      list.replaceChildren(...issues.map(issue => {
+        const row = node('li');
+        row.append(button((issue.severity === 'error' ? '待修正' : '待核实') + ' · ' +
+          issue.label + '：' + issue.message, issue.jump, 'issue-link ' + issue.severity));
+        return row;
+      }));
+      if (!issues.length) {
+        list.append(node('li', '当前无待修正问题或核实提醒。'));
+        summary.open = false;
+      }
+    }
+    return issues;
+  };
+  return refresh;
+}
+
 function openCase(record, original, draftKey = crypto.randomUUID()) {
   current = structuredClone(record);
   persisted = original;
@@ -332,28 +526,23 @@ function openCase(record, original, draftKey = crypto.randomUUID()) {
   form.noValidate = true;
   const editState = node('p', undefined, 'form-state');
   editState.setAttribute('role', 'status');
-  const checks = node('p', undefined, 'form-issues');
-  checks.setAttribute('aria-live', 'polite');
-  const refreshEditState = () => {
-    editState.textContent = hasChanges() ? '有未保存内容' : '无未保存更改';
-    const errors = validate(schema, model, '$', true);
-    checks.textContent = errors.join('\n');
-  };
-  for (const event of ['input', 'change', 'click']) {
-    form.addEventListener(event, () => queueMicrotask(refreshEditState));
-  }
   const base = section('模拟病例 ' + model.case_no);
   base.append(objectFields(schema, model, {
     omit: ['schema_version','patient','oral_exam','teeth','follow_ups','legacy_v0_1','case_status'],
     readOnly: ['case_no','patient_id','encounter_id'],
   }), node('p', '病例状态 · ' + model.case_status));
   const patient = section('患者资料');
+  patient.dataset.path = 'patient';
   patient.append(objectFields(props.patient, model.patient, { path: 'patient' }));
   const oral = section('口腔整体检查');
+  oral.dataset.path = 'oral_exam';
   oral.append(objectFields(props.oral_exam, model.oral_exam, { path: 'oral_exam', omit: ['imaging_image_ref'] }));
   const followUps = section('纵向随访');
   followUps.append(field('随访', props.follow_ups, () => model.follow_ups, next => { model.follow_ups = next; }, { required: true, path: 'follow_ups' }));
-  form.append(base, patient, oral, toothChart(model, props.teeth.items), images(model.oral_exam), followUps);
+  const chart = toothChart(model, props.teeth.items);
+  base.dataset.module = 'base';
+  form.append(collapsible(base), collapsible(patient), collapsible(oral), collapsible(chart.panel),
+    images(model.oral_exam), collapsible(followUps));
   if (model.legacy_v0_1) {
     const legacy = section('V0.1 原始字段与影像');
     const details = node('details');
@@ -364,6 +553,14 @@ function openCase(record, original, draftKey = crypto.randomUUID()) {
       download('ohai-v0.1-' + model.case_no + '.json', JSON.stringify(model.legacy_v0_1, null, 2))));
     form.append(legacy);
   }
+  const footer = node('div', undefined, 'save-bar');
+  const summary = node('details', undefined, 'issue-summary');
+  const count = node('summary');
+  const checks = node('ul', undefined, 'form-issues');
+  const counts = node('span');
+  counts.setAttribute('aria-live', 'polite');
+  count.append(counts);
+  summary.append(count, checks);
   const controls = node('div', undefined, 'actions');
   const submit = node('button', '保存模拟病例');
   controls.append(submit, button('保存草稿', run(async () => {
@@ -377,13 +574,29 @@ function openCase(record, original, draftKey = crypto.randomUUID()) {
       busyWriting = false;
     }
   })));
-  form.prepend(editState, checks);
-  form.append(controls);
+  form.prepend(editState);
+  footer.append(summary, controls);
+  form.append(footer);
+  const refreshIssues = bindIssues(form, chart, schema, model, checks, counts, summary);
+  const refreshEditState = () => {
+    editState.textContent = hasChanges() ? '有未保存内容' : '无未保存更改';
+    const issues = refreshIssues();
+    if (status.textContent === invalidCaseMessage && !issues.some(issue => issue.severity === 'error')) message('');
+    return issues;
+  };
+  for (const event of ['input', 'change', 'click']) {
+    form.addEventListener(event, () => queueMicrotask(refreshEditState));
+  }
   form.onsubmit = event => {
     event.preventDefault();
     run(async () => {
-      const errors = validateCase(schema, model);
-      if (errors.length) throw new Error(errors.join('\n'));
+      const first = refreshEditState().find(issue => issue.severity === 'error');
+      if (first) {
+        message(invalidCaseMessage, true);
+        summary.open = true;
+        first.jump();
+        return;
+      }
       busyWriting = true;
       form.inert = true;
       try {

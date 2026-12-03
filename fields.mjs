@@ -15,6 +15,22 @@ const labels = {
   mechanism: '机制', notes: '备注', space: '邻接间隙', severity: '程度', type: '类型',
   imaging_type: '影像类型', imaging_findings: '影像所见', periodontal_bone_loss: '牙槽骨吸收', periapical_lesion: '根尖病变',
   sugar_intake_frequency: '糖摄入频率', acidic_drink_frequency: '酸性饮料频率',
+  patient: '患者资料', oral_exam: '口腔整体检查', teeth: '牙位', findings: '单牙检查',
+  sites: '牙周六位点', surfaces: '牙面', surface_findings: '牙面表现', pulp_exam: '牙髓及根尖检查',
+  history: '历史病史', follow_ups: '随访', imaging_image_ref: '模拟影像引用',
+  systemic_disease_history: '全身疾病史', diabetes_status: '糖尿病', hypertension: '高血压',
+  autoimmune_disease: '自身免疫性疾病', medication_history: '用药史', allergy_history: '过敏史',
+  smoking_status: '吸烟情况', alcohol_use: '饮酒情况', reflux_frequency: '反流症状频率',
+  brushing_frequency: '刷牙频率', brushing_method: '刷牙方式', flossing: '使用牙线',
+  acidic_food_frequency: '酸性食物频率', between_meal_sugar_frequency: '餐间糖暴露频率',
+  saliva_collection_method: '唾液采集方式', unstimulated: '非刺激性全唾液', stimulated: '刺激性全唾液',
+  occlusal_relationship: '咬合关系', occlusal_contact_count: '咬合接触点数', premature_contact: '早接触',
+  occlusal_interference: '咬合干扰', masticatory_function: '咀嚼功能', tmj_symptoms: '颞下颌关节症状',
+  interproximal_food_impaction: '邻接间隙食物嵌塞', trigger: '诱发因素', degree: '程度',
+  manifestations: '磨损形态', mechanism_hypotheses: '磨损机制假设', reason: '缺失原因',
+  prosthesis: '修复体', angle_class: '安氏分类', crowding: '拥挤程度',
+  follow_up_interval: '随访间隔', follow_up_outcome: '随访结果', symptom_change: '症状变化',
+  patient_compliance: '患者依从性',
   MB: '近中颊', B: '颊', DB: '远中颊', ML: '近中舌', L: '舌', DL: '远中舌',
 };
 const choices = {
@@ -25,6 +41,9 @@ const choices = {
   MALOCCLUSION: '牙列不齐', NONE: '无', SAVED: '已保存', DRAFT: '草稿',
   O: '咬合面', M: '近中面', D: '远中面', B: '颊面', L: '舌面', I: '切缘',
 };
+
+export const fieldLabel = (key, rule) => rule?.title ?? labels[key] ?? key;
+export const surfaceLabel = code => choices[code] ?? code;
 
 export function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -51,9 +70,10 @@ export function blank(schema, key) {
 }
 
 export function field(key, schema, get, set, { required = false, readOnly = false, path = key } = {}) {
-  const title = schema.title ?? labels[key] ?? key;
+  const title = fieldLabel(key, schema);
   if (schema.type === 'object' || schema.type === 'array') {
     const box = node('fieldset', undefined, 'field wide');
+    box.dataset.path = path;
     box.append(node('legend', title));
     const body = node('div');
     box.append(body);
@@ -99,6 +119,7 @@ export function field(key, schema, get, set, { required = false, readOnly = fals
       }
       (value ?? []).forEach((item, index) => {
         const row = node('div', undefined, 'array-row');
+        if (schema.items.type === 'object') row.dataset.path = path + '[' + index + ']';
         const name = title + ' ' + (index + 1);
         row.append(schema.items.type === 'object'
           ? objectFields(schema.items, item, { path: path + '[' + index + ']' })

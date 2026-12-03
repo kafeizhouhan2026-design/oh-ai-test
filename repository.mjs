@@ -1,4 +1,4 @@
-import { validate, validateCase } from './validation.mjs';
+import { validateCase } from './validation.mjs';
 
 export class CaseRepository {
   constructor(schema, db) {
@@ -43,8 +43,7 @@ export class CaseRepository {
 
   async saveDraft(record, original, key) {
     const snapshot = structuredClone({ record, original, key });
-    const errors = validate(this.schema, snapshot.record, '$', true);
-    if (errors.length) throw new Error(errors.join('\n'));
+    // Drafts are editor snapshots and may contain values that block case saving.
     await this.run('readwrite', store => store.put(snapshot), 'drafts');
     return snapshot.record;
   }
