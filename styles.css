@@ -94,3 +94,6 @@ input[data-issue-level],select[data-issue-level],textarea[data-issue-level],
 .field-issue{font-size:.9rem;white-space:pre-line;margin:0;overflow-wrap:anywhere}
 .tooth-issue-count{display:block;font-size:.8rem;font-weight:700}
 @media(max-height:500px){.form-issues{max-height:20vh}}
+nav button[aria-current=page]{box-shadow:inset 0 -3px #176477}
+.save-bar .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.save-bar .actions button{padding-inline:6px;overflow-wrap:anywhere}

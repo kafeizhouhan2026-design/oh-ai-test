@@ -80,10 +80,29 @@ async function fresh(patient) {
   openCase(newCase(await nextCaseNo(date), date, patient));
 }
 
-async function list() {
-  const records = await repo.list();
-  current = persisted = null;
-  baseline = undefined;
+function showView(name, target) {
+  for (const control of document.querySelectorAll('nav button[aria-current]')) {
+    control.removeAttribute('aria-current');
+  }
+  document.querySelector('#' + name)?.setAttribute('aria-current', 'page');
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+async function showList() {
+  if (!leave()) return;
+  try {
+    await list(true);
+    message('');
+  } catch (error) {
+    message('病例列表读取失败。请重试「病例列表」。' + error.message, true);
+    status.scrollIntoView({ block: 'start' });
+  }
+}
+
+async function list(moveFocus = false) {
+  const [records, savedDrafts] = await Promise.all([repo.list(), repo.listDrafts()]);
   const panel = section('已保存病例');
   const search = node('label', undefined, 'field');
   const id = node('input');
@@ -104,7 +123,9 @@ async function list() {
   if (!records.length) panel.append(node('p', '当前浏览器暂无已保存病例。'));
   for (const record of records) {
     const group = node('div', undefined, 'panel');
-    group.append(node('p', record.case_no + ' · ' + (record.oral_exam.chief_complaint.join('、') || '未记录主诉')));
+    const complaints = record.oral_exam?.chief_complaint;
+    const summary = Array.isArray(complaints) ? complaints.filter(value => typeof value === 'string').join('、') : '';
+    group.append(node('p', record.case_no + ' · ' + (summary || '未记录主诉')));
     const actions = node('div', undefined, 'actions');
     actions.append(
       button('编辑 ' + record.case_no, run(async () => {
@@ -125,7 +146,7 @@ async function list() {
     panel.append(group);
   }
   const drafts = section('本机草稿');
-  for (const draft of await repo.listDrafts()) {
+  for (const draft of savedDrafts) {
     const row = node('div', undefined, 'actions');
     row.append(button('继续草稿 ' + draft.record.case_no, () =>
       openCase(draft.record, draft.original, draft.key)),
@@ -167,6 +188,10 @@ async function list() {
   })), demos);
 
   view.replaceChildren(panel, drafts, imports, demo);
+  current = persisted = null;
+  baseline = undefined;
+  if (moveFocus) showView('list', panel.querySelector('h2'));
+  else document.querySelector('#list').setAttribute('aria-current', 'page');
 }
 
 function toothChart(record, rule) {
@@ -530,7 +555,9 @@ function openCase(record, original, draftKey = crypto.randomUUID()) {
   base.append(objectFields(schema, model, {
     omit: ['schema_version','patient','oral_exam','teeth','follow_ups','legacy_v0_1','case_status'],
     readOnly: ['case_no','patient_id','encounter_id'],
-  }), node('p', '病例状态 · ' + model.case_status));
+  }));
+  const caseState = node('p', '病例状态 · ' + model.case_status);
+  base.append(caseState);
   const patient = section('患者资料');
   patient.dataset.path = 'patient';
   patient.append(objectFields(props.patient, model.patient, { path: 'patient' }));
@@ -563,10 +590,10 @@ function openCase(record, original, draftKey = crypto.randomUUID()) {
   summary.append(count, checks);
   const controls = node('div', undefined, 'actions');
   const submit = node('button', '保存模拟病例');
-  controls.append(submit, button('保存草稿', run(async () => {
+  controls.append(submit, button('返回病例列表', run(showList)), button('保存草稿', run(async () => {
     busyWriting = true;
     try {
-      const snapshot = await repo.saveDraft(model, original, draftKey);
+      const snapshot = await repo.saveDraft(model, persisted, draftKey);
       baseline = JSON.stringify(snapshot);
       refreshEditState();
       message('草稿已保存至本机');
@@ -600,9 +627,9 @@ function openCase(record, original, draftKey = crypto.randomUUID()) {
       busyWriting = true;
       form.inert = true;
       try {
-        await repo.save(model, original, draftKey);
+        await repo.save(model, persisted, draftKey);
       } catch (error) {
-        if (!original && error.name === 'ConstraintError' && !model.legacy_v0_1 && model.case_status === 'DRAFT') {
+        if (!persisted && error.name === 'ConstraintError' && !model.legacy_v0_1 && model.case_status === 'DRAFT') {
           const next = await nextCaseNo(model.case_no.slice(5, 9) + '-' + model.case_no.slice(9, 11) + '-' + model.case_no.slice(11, 13));
           const updated = { ...model, case_no: next };
           openCase(updated, undefined, draftKey);
@@ -615,12 +642,23 @@ function openCase(record, original, draftKey = crypto.randomUUID()) {
         form.inert = false;
         busyWriting = false;
       }
+      if (model.case_status === 'DRAFT') model.case_status = 'SAVED';
+      caseState.textContent = '病例状态 · ' + model.case_status;
+      persisted = structuredClone(model);
       baseline = JSON.stringify(model);
-      await list();
+      try {
+        await list(true);
+      } catch (error) {
+        refreshEditState();
+        message('已保存 ' + model.case_no + '，但病例列表读取失败。请重试「病例列表」。' + error.message, true);
+        status.scrollIntoView({ block: 'start' });
+        return;
+      }
       message('已保存 ' + model.case_no);
     })();
   };
   view.replaceChildren(form);
+  showView('new', base.querySelector('h2'));
   refreshEditState();
   message('');
 }
@@ -630,9 +668,7 @@ try {
   ({ cases: samples } = await (await data('./fixtures/mock_cases_v1.2.json', 'application/json')).json());
   repo = await CaseRepository.open(schema);
   document.querySelector('#new').onclick = run(() => fresh());
-  document.querySelector('#list').onclick = run(async () => {
-    if (leave()) { await list(); message(''); }
-  });
+  document.querySelector('#list').onclick = run(showList);
   document.querySelector('#export').onclick = run(async () => {
     if (current) {
       if (!persisted) throw new Error('请先保存病例，再导出 JSON');
@@ -645,9 +681,13 @@ try {
     }
     message('已生成 JSON 文件');
   });
-  await list();
   document.querySelectorAll('nav button').forEach(button => { button.disabled = false; });
-  message('');
+  try {
+    await list();
+    message('');
+  } catch (error) {
+    message('病例列表读取失败。请重试「病例列表」。' + error.message, true);
+  }
 } catch (error) {
   document.querySelectorAll('nav button').forEach(button => { button.disabled = true; });
   message('无法启动病例采集 · ' + error.message, true);
