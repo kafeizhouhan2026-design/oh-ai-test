@@ -1,0 +1,3503 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kafeizhouhan2026-design.github.io/oh-ai/schemas/clinical_data_schema_v1.2.json",
+  "title": "OH-AI Clinical Case V1.2",
+  "description": "仅限虚构模拟病例 · A04",
+  "type": "object",
+  "required": [
+    "case_no",
+    "visit_date",
+    "case_status",
+    "patient",
+    "oral_exam",
+    "teeth",
+    "follow_ups",
+    "schema_version",
+    "patient_id",
+    "encounter_id"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "case_no": {
+      "type": "string",
+      "pattern": "^OHAI-[0-9]{8}-[0-9]{3}$",
+      "description": "病例编号"
+    },
+    "visit_date": {
+      "type": "string",
+      "format": "date",
+      "description": "就诊日期 YYYY-MM-DD"
+    },
+    "case_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "SAVED",
+        "SUBMITTED",
+        "ARCHIVED"
+      ]
+    },
+    "patient": {
+      "type": "object",
+      "description": "L1 患者级：跨病例稳定数据",
+      "required": [
+        "patient_pseudonym",
+        "age_group",
+        "sex"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "patient_pseudonym": {
+          "type": "string",
+          "description": "患者化名（虚构）"
+        },
+        "age_group": {
+          "type": "string",
+          "enum": [
+            "0_9",
+            "10_19",
+            "20_29",
+            "30_39",
+            "40_49",
+            "50_59",
+            "60_69",
+            "70_79",
+            "80_PLUS",
+            "UNKNOWN"
+          ]
+        },
+        "sex": {
+          "type": "string",
+          "enum": [
+            "M",
+            "F",
+            "UNKNOWN"
+          ]
+        },
+        "systemic": {
+          "type": "object",
+          "description": "全身疾病",
+          "properties": {
+            "systemic_disease_history": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "NONE",
+                  "DIABETES",
+                  "HYPERTENSION",
+                  "OSTEOPOROSIS",
+                  "AUTOIMMUNE",
+                  "OTHER",
+                  "NOT_RECORDED"
+                ]
+              }
+            },
+            "diabetes_status": {
+              "type": "string",
+              "enum": [
+                "NO",
+                "CONTROLLED",
+                "UNCONTROLLED",
+                "UNKNOWN"
+              ]
+            },
+            "hypertension": {
+              "type": "string",
+              "enum": [
+                "NO",
+                "CONTROLLED",
+                "UNCONTROLLED",
+                "UNKNOWN"
+              ]
+            },
+            "autoimmune_disease": {
+              "type": "string",
+              "enum": [
+                "NO",
+                "YES",
+                "UNKNOWN"
+              ]
+            },
+            "medication_history": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "allergy_history": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "smoking_status": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "FORMER",
+                "CURRENT",
+                "UNKNOWN"
+              ]
+            },
+            "alcohol_use": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "OCCASIONAL",
+                "SOCIAL",
+                "HEAVY",
+                "UNKNOWN"
+              ]
+            },
+            "reflux_frequency": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "RARELY",
+                "OCCASIONAL",
+                "WEEKLY",
+                "DAILY",
+                "MULTIPLE_DAILY",
+                "UNKNOWN"
+              ],
+              "title": "反流症状频率"
+            }
+          },
+          "additionalProperties": false
+        },
+        "diet": {
+          "type": "object",
+          "description": "饮食",
+          "properties": {
+            "sugar_intake_frequency": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "RARELY",
+                "OCCASIONAL",
+                "WEEKLY",
+                "DAILY",
+                "UNKNOWN"
+              ]
+            },
+            "acidic_drink_frequency": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "RARELY",
+                "OCCASIONAL",
+                "WEEKLY",
+                "DAILY",
+                "UNKNOWN"
+              ]
+            },
+            "brushing_frequency": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "ONCE_DAILY",
+                "TWICE_DAILY",
+                "GT_TWICE",
+                "UNKNOWN"
+              ]
+            },
+            "brushing_method": {
+              "type": "string",
+              "enum": [
+                "BASS",
+                "HORIZONTAL",
+                "ROLL",
+                "OTHER",
+                "UNKNOWN"
+              ]
+            },
+            "flossing": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "OCCASIONAL",
+                "DAILY",
+                "UNKNOWN"
+              ]
+            },
+            "acidic_food_frequency": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "RARELY",
+                "OCCASIONAL",
+                "WEEKLY",
+                "DAILY",
+                "MULTIPLE_DAILY",
+                "UNKNOWN"
+              ],
+              "title": "酸性食物频率"
+            },
+            "between_meal_sugar_frequency": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "RARELY",
+                "OCCASIONAL",
+                "WEEKLY",
+                "DAILY",
+                "MULTIPLE_DAILY",
+                "UNKNOWN"
+              ],
+              "title": "餐间糖暴露频率"
+            }
+          },
+          "additionalProperties": false
+        },
+        "saliva": {
+          "type": "object",
+          "description": "唾液",
+          "properties": {
+            "saliva_flow_rate": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 5
+            },
+            "saliva_ph": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 4.0,
+              "maximum": 8.5
+            },
+            "buffering_capacity": {
+              "type": "string",
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "NOT_TESTED"
+              ]
+            },
+            "xerostomia": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false",
+                "UNKNOWN"
+              ]
+            },
+            "saliva_collection_method": {
+              "type": "string",
+              "enum": [
+                "NOT_APPLICABLE"
+              ]
+            },
+            "unstimulated": {
+              "type": "object",
+              "properties": {
+                "saliva_flow_rate": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "saliva_ph": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 4.0,
+                  "maximum": 8.5
+                },
+                "buffering_capacity": {
+                  "type": "string",
+                  "enum": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH",
+                    "NOT_TESTED"
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false,
+              "title": "非刺激性全唾液"
+            },
+            "stimulated": {
+              "type": "object",
+              "properties": {
+                "saliva_flow_rate": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "saliva_ph": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 4.0,
+                  "maximum": 8.5
+                },
+                "buffering_capacity": {
+                  "type": "string",
+                  "enum": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH",
+                    "NOT_TESTED"
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false,
+              "title": "刺激性全唾液"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "oral_exam": {
+      "type": "object",
+      "description": "L2 口腔整体级：临床推理链四要素强制区分",
+      "required": [
+        "chief_complaint",
+        "objective_findings",
+        "etiology_hypothesis",
+        "final_diagnosis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "chief_complaint": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "患者主诉（原话，不作医学改写）"
+        },
+        "objective_findings": {
+          "type": "string",
+          "description": "客观检查结果（只记录观察到什么）"
+        },
+        "etiology_hypothesis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "hypothesis",
+              "basis"
+            ],
+            "properties": {
+              "hypothesis": {
+                "type": "string",
+                "description": "病因假设"
+              },
+              "basis": {
+                "type": "string",
+                "description": "假设依据"
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "医生病因假设（可多条，须标注依据，不得自动升级为最终诊断）"
+        },
+        "final_diagnosis": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "DENTAL_CARIES",
+              "PERIODONTAL_DISEASE",
+              "FOOD_IMPACTION",
+              "TOOTH_SENSITIVITY",
+              "TOOTH_WEAR",
+              "TOOTH_LOSS",
+              "MALOCCLUSION",
+              "NONE"
+            ]
+          },
+          "description": "最终诊断（独立于假设，经确认）",
+          "uniqueItems": true,
+          "allOf": [
+            {
+              "if": {
+                "contains": {
+                  "const": "NONE"
+                }
+              },
+              "then": {
+                "maxItems": 1
+              }
+            }
+          ]
+        },
+        "occlusal_relationship": {
+          "type": "string",
+          "enum": [
+            "CLASS_I",
+            "CLASS_II",
+            "CLASS_III",
+            "NOT_TESTED"
+          ]
+        },
+        "occlusal_contact_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 32
+        },
+        "premature_contact": {
+          "type": "string",
+          "enum": [
+            "NOT_TESTED",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "NORMAL",
+            "ABNORMAL"
+          ],
+          "description": "早接触"
+        },
+        "occlusal_interference": {
+          "type": "string",
+          "enum": [
+            "NOT_TESTED",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "NORMAL",
+            "ABNORMAL"
+          ],
+          "description": "咬合干扰"
+        },
+        "masticatory_function": {
+          "type": "string",
+          "enum": [
+            "NORMAL",
+            "REDUCED",
+            "IMPAIRED",
+            "NOT_TESTED"
+          ]
+        },
+        "tmj_symptoms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "CLICKING",
+              "PAIN",
+              "LOCKING"
+            ]
+          }
+        },
+        "imaging_type": {
+          "type": "string",
+          "enum": [
+            "PERIAPICAL",
+            "PANORAMIC",
+            "CBCT",
+            "NOT_TESTED"
+          ]
+        },
+        "imaging_findings": {
+          "type": "string"
+        },
+        "imaging_image_ref": {
+          "type": "string",
+          "pattern": "^(NOT_APPLICABLE|MOCK_IMG_[A-Za-z0-9_-]+\\.(png|jpg|jpeg|webp))$"
+        },
+        "periodontal_bone_loss": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "MILD",
+            "MODERATE",
+            "SEVERE",
+            "NOT_TESTED"
+          ]
+        },
+        "periapical_lesion": {
+          "type": "string",
+          "enum": [
+            "NOT_TESTED",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "NORMAL",
+            "ABNORMAL"
+          ],
+          "description": "根尖病变"
+        },
+        "interproximal_food_impaction": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "space": {
+                "type": "string",
+                "enum": [
+                  "11-12",
+                  "12-13",
+                  "13-14",
+                  "14-15",
+                  "15-16",
+                  "16-17",
+                  "17-18",
+                  "21-22",
+                  "22-23",
+                  "23-24",
+                  "24-25",
+                  "25-26",
+                  "26-27",
+                  "27-28",
+                  "31-32",
+                  "32-33",
+                  "33-34",
+                  "34-35",
+                  "35-36",
+                  "36-37",
+                  "37-38",
+                  "41-42",
+                  "42-43",
+                  "43-44",
+                  "44-45",
+                  "45-46",
+                  "46-47",
+                  "47-48",
+                  "11-21",
+                  "31-41"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NOT_TESTED",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE",
+                  "NORMAL",
+                  "ABNORMAL"
+                ]
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "VERTICAL",
+                  "HORIZONTAL",
+                  "MIXED",
+                  "UNKNOWN"
+                ]
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "space",
+              "status"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE",
+                        "NORMAL"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "type": {
+                      "const": "UNKNOWN"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "allOf": [
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "11-12"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "12-13"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "13-14"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "14-15"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "15-16"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "16-17"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "17-18"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "21-22"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "22-23"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "23-24"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "24-25"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "25-26"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "26-27"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "27-28"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "31-32"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "32-33"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "33-34"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "34-35"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "35-36"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "36-37"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "37-38"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "41-42"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "42-43"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "43-44"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "44-45"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "45-46"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "46-47"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "47-48"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "11-21"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "required": [
+                  "space"
+                ],
+                "properties": {
+                  "space": {
+                    "const": "31-41"
+                  }
+                }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          ],
+          "title": "邻接间隙食物嵌塞"
+        }
+      }
+    },
+    "teeth": {
+      "type": "array",
+      "description": "L3 单牙及牙面级：以 FDI 牙位为索引，含七类问题检查状态与牙面级细分",
+      "items": {
+        "type": "object",
+        "required": [
+          "fdi_number",
+          "tooth_status",
+          "findings"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "fdi_number": {
+            "type": "string",
+            "pattern": "^([1-4][1-8])$",
+            "description": "FDI 牙位编号 11-18/21-28/31-38/41-48"
+          },
+          "tooth_status": {
+            "type": "string",
+            "enum": [
+              "PRESENT",
+              "MISSING",
+              "IMPLANT",
+              "NOT_TESTED"
+            ]
+          },
+          "tooth_mobility": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "I",
+              "II",
+              "III",
+              "NOT_TESTED"
+            ]
+          },
+          "furcation_involvement": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "CLASS_I",
+              "CLASS_II",
+              "CLASS_III",
+              "NOT_APPLICABLE",
+              "NOT_TESTED"
+            ]
+          },
+          "findings": {
+            "type": "object",
+            "description": "七类核心临床问题单牙检查；各 status 使用统一 data_status，禁止缺失默认正常",
+            "additionalProperties": false,
+            "properties": {
+              "caries": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ],
+                    "description": "龋病检查状态"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "PIT_FISSURE",
+                      "SMOOTH",
+                      "ROOT",
+                      "RECURRENT",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "severity": {
+                    "type": "string",
+                    "enum": [
+                      "INITIAL",
+                      "MODERATE",
+                      "DEEP",
+                      "NOT_APPLICABLE"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "status"
+                ]
+              },
+              "periodontal": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ],
+                    "description": "牙周病检查状态"
+                  },
+                  "probing_depth": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "attachment_loss": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "bleeding_on_probing": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ],
+                    "description": "探诊出血"
+                  },
+                  "sites": {
+                    "type": "object",
+                    "properties": {
+                      "MB": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          },
+                          "probing_depth": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "attachment_loss": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "bleeding_on_probing": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ],
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_TESTED"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "UNKNOWN"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_APPLICABLE"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "B": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          },
+                          "probing_depth": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "attachment_loss": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "bleeding_on_probing": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ],
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_TESTED"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "UNKNOWN"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_APPLICABLE"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "DB": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          },
+                          "probing_depth": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "attachment_loss": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "bleeding_on_probing": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ],
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_TESTED"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "UNKNOWN"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_APPLICABLE"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "ML": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          },
+                          "probing_depth": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "attachment_loss": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "bleeding_on_probing": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ],
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_TESTED"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "UNKNOWN"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_APPLICABLE"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "L": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          },
+                          "probing_depth": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "attachment_loss": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "bleeding_on_probing": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ],
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_TESTED"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "UNKNOWN"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_APPLICABLE"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "DL": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          },
+                          "probing_depth": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "attachment_loss": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 15
+                          },
+                          "bleeding_on_probing": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_TESTED",
+                              "UNKNOWN",
+                              "NOT_APPLICABLE",
+                              "NORMAL",
+                              "ABNORMAL"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ],
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_TESTED"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "UNKNOWN"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "NOT_APPLICABLE"
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "probing_depth": false,
+                                "attachment_loss": false,
+                                "bleeding_on_probing": {
+                                  "type": "string",
+                                  "enum": [
+                                    "NOT_TESTED",
+                                    "UNKNOWN",
+                                    "NOT_APPLICABLE"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false,
+                    "title": "牙周六位点"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "status"
+                ]
+              },
+              "food_impaction": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ],
+                    "description": "食物嵌塞检查状态"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "VERTICAL",
+                      "HORIZONTAL",
+                      "NOT_APPLICABLE"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "status"
+                ]
+              },
+              "sensitivity": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ],
+                    "description": "牙齿敏感检查状态"
+                  },
+                  "trigger": {
+                    "type": "string",
+                    "enum": [
+                      "COLD",
+                      "HOT",
+                      "ACID",
+                      "MECHANICAL",
+                      "SWEET",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "degree": {
+                    "type": "string",
+                    "enum": [
+                      "MILD",
+                      "MODERATE",
+                      "SEVERE",
+                      "NOT_APPLICABLE"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "status"
+                ]
+              },
+              "tooth_wear": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ],
+                    "description": "牙齿磨损检查状态"
+                  },
+                  "severity": {
+                    "type": "string",
+                    "enum": [
+                      "MILD",
+                      "MODERATE",
+                      "SEVERE",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "manifestations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "WEDGE",
+                        "WEAR_FACET",
+                        "CUPPING",
+                        "FLATTENING",
+                        "OTHER"
+                      ]
+                    },
+                    "uniqueItems": true,
+                    "title": "磨损形态"
+                  },
+                  "mechanism_hypotheses": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "mechanism": {
+                          "type": "string",
+                          "enum": [
+                            "ATTRITION",
+                            "ABRASION",
+                            "EROSION",
+                            "OTHER"
+                          ]
+                        },
+                        "basis": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "mechanism",
+                        "basis"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "uniqueItems": true,
+                    "title": "磨损机制假设"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "status"
+                ]
+              },
+              "tooth_loss": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ],
+                    "description": "牙齿缺失检查状态"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "CARIES",
+                      "PERIODONTAL",
+                      "TRAUMA",
+                      "CONGENITAL",
+                      "OTHER",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "prosthesis": {
+                    "type": "string",
+                    "enum": [
+                      "NONE",
+                      "FIXED",
+                      "REMOVABLE",
+                      "IMPLANT",
+                      "NOT_APPLICABLE"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "status"
+                ]
+              },
+              "malocclusion": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ],
+                    "description": "牙列不齐检查状态"
+                  },
+                  "angle_class": {
+                    "type": "string",
+                    "enum": [
+                      "CLASS_I",
+                      "CLASS_II",
+                      "CLASS_III",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "crowding": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 20
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          },
+          "surfaces": {
+            "type": "array",
+            "description": "牙面级细分",
+            "items": {
+              "type": "object",
+              "required": [
+                "surface_code",
+                "surface_status"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "surface_code": {
+                  "type": "string",
+                  "enum": [
+                    "O",
+                    "M",
+                    "D",
+                    "B",
+                    "L",
+                    "I"
+                  ]
+                },
+                "surface_status": {
+                  "type": "string",
+                  "enum": [
+                    "NOT_TESTED",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE",
+                    "NORMAL",
+                    "ABNORMAL"
+                  ],
+                  "description": "牙面状态"
+                },
+                "surface_findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "CARIES",
+                      "FILLING",
+                      "WEAR",
+                      "FRACTURE",
+                      "OTHER"
+                    ]
+                  },
+                  "uniqueItems": true,
+                  "title": "牙面表现"
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "surface_status"
+                    ],
+                    "properties": {
+                      "surface_status": {
+                        "const": "NOT_TESTED"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "surface_findings": {
+                        "maxItems": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "surface_status"
+                    ],
+                    "properties": {
+                      "surface_status": {
+                        "const": "UNKNOWN"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "surface_findings": {
+                        "maxItems": 0
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "surface_status"
+                    ],
+                    "properties": {
+                      "surface_status": {
+                        "const": "NOT_APPLICABLE"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "surface_findings": {
+                        "maxItems": 0
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "allOf": [
+              {
+                "contains": {
+                  "required": [
+                    "surface_code"
+                  ],
+                  "properties": {
+                    "surface_code": {
+                      "const": "O"
+                    }
+                  }
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "required": [
+                    "surface_code"
+                  ],
+                  "properties": {
+                    "surface_code": {
+                      "const": "M"
+                    }
+                  }
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "required": [
+                    "surface_code"
+                  ],
+                  "properties": {
+                    "surface_code": {
+                      "const": "D"
+                    }
+                  }
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "required": [
+                    "surface_code"
+                  ],
+                  "properties": {
+                    "surface_code": {
+                      "const": "B"
+                    }
+                  }
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "required": [
+                    "surface_code"
+                  ],
+                  "properties": {
+                    "surface_code": {
+                      "const": "L"
+                    }
+                  }
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "required": [
+                    "surface_code"
+                  ],
+                  "properties": {
+                    "surface_code": {
+                      "const": "I"
+                    }
+                  }
+                },
+                "minContains": 0,
+                "maxContains": 1
+              }
+            ]
+          },
+          "pulp_exam": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NOT_TESTED",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE",
+                  "NORMAL",
+                  "ABNORMAL"
+                ]
+              },
+              "cold_response": {
+                "type": "string",
+                "enum": [
+                  "NORMAL",
+                  "REDUCED",
+                  "LINGERING",
+                  "NO_RESPONSE",
+                  "NOT_TESTED",
+                  "UNKNOWN"
+                ]
+              },
+              "electric_response": {
+                "type": "string",
+                "enum": [
+                  "RESPONSE",
+                  "NO_RESPONSE",
+                  "NOT_TESTED",
+                  "UNKNOWN"
+                ]
+              },
+              "percussion": {
+                "type": "string",
+                "enum": [
+                  "NOT_TESTED",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE",
+                  "NORMAL",
+                  "ABNORMAL"
+                ]
+              },
+              "palpation": {
+                "type": "string",
+                "enum": [
+                  "NOT_TESTED",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE",
+                  "NORMAL",
+                  "ABNORMAL"
+                ]
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "NOT_TESTED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "cold_response": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "electric_response": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "percussion": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                      ]
+                    },
+                    "palpation": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "UNKNOWN"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "cold_response": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "electric_response": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "percussion": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                      ]
+                    },
+                    "palpation": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "NOT_APPLICABLE"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "cold_response": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "electric_response": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "percussion": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                      ]
+                    },
+                    "palpation": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "title": "独立牙髓及根尖检查"
+          },
+          "history": {
+            "type": "object",
+            "title": "历史病史（与当前检查分开）",
+            "additionalProperties": false,
+            "properties": {
+              "caries": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ],
+                    "description": "龋病检查状态"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "PIT_FISSURE",
+                      "SMOOTH",
+                      "ROOT",
+                      "RECURRENT",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "severity": {
+                    "type": "string",
+                    "enum": [
+                      "INITIAL",
+                      "MODERATE",
+                      "DEEP",
+                      "NOT_APPLICABLE"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "status"
+                ],
+                "title": "历史龋病记录"
+              },
+              "pulp_exam": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "cold_response": {
+                    "type": "string",
+                    "enum": [
+                      "NORMAL",
+                      "REDUCED",
+                      "LINGERING",
+                      "NO_RESPONSE",
+                      "NOT_TESTED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "electric_response": {
+                    "type": "string",
+                    "enum": [
+                      "RESPONSE",
+                      "NO_RESPONSE",
+                      "NOT_TESTED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "percussion": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "palpation": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "required": [
+                        "status"
+                      ],
+                      "properties": {
+                        "status": {
+                          "const": "NOT_TESTED"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "cold_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "electric_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "percussion": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "palpation": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "required": [
+                        "status"
+                      ],
+                      "properties": {
+                        "status": {
+                          "const": "UNKNOWN"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "cold_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "electric_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "percussion": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "palpation": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "required": [
+                        "status"
+                      ],
+                      "properties": {
+                        "status": {
+                          "const": "NOT_APPLICABLE"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "cold_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "electric_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "percussion": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "palpation": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ],
+                "title": "历史牙髓记录"
+              },
+              "notes": {
+                "type": "string",
+                "title": "历史病史备注",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "tooth_status"
+              ],
+              "properties": {
+                "tooth_status": {
+                  "const": "MISSING"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "surfaces": {
+                  "maxItems": 0
+                },
+                "findings": {
+                  "properties": {
+                    "periodontal": {
+                      "properties": {
+                        "sites": {
+                          "maxProperties": 0
+                        }
+                      }
+                    },
+                    "tooth_loss": {
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "ABNORMAL",
+                            "UNKNOWN",
+                            "NOT_TESTED"
+                          ]
+                        }
+                      }
+                    },
+                    "caries": {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "type": {
+                          "const": "NOT_APPLICABLE"
+                        },
+                        "severity": {
+                          "const": "NOT_APPLICABLE"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "fdi_number": {
+                  "pattern": "[1-3]$"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "surfaces": {
+                  "items": {
+                    "properties": {
+                      "surface_code": {
+                        "type": "string",
+                        "enum": [
+                          "M",
+                          "D",
+                          "B",
+                          "L",
+                          "I"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "surfaces": {
+                  "items": {
+                    "properties": {
+                      "surface_code": {
+                        "type": "string",
+                        "enum": [
+                          "O",
+                          "M",
+                          "D",
+                          "B",
+                          "L"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "tooth_status"
+              ],
+              "properties": {
+                "tooth_status": {
+                  "enum": [
+                    "MISSING",
+                    "IMPLANT"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "pulp_exam": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                      ]
+                    },
+                    "cold_response": false,
+                    "electric_response": false,
+                    "percussion": false,
+                    "palpation": false,
+                    "notes": false
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "allOf": [
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "11"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "12"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "13"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "14"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "15"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "16"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "17"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "18"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "21"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "22"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "23"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "24"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "25"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "26"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "27"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "28"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "31"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "32"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "33"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "34"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "35"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "36"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "37"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "38"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "41"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "42"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "43"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "44"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "45"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "46"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "47"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "required": [
+              "fdi_number"
+            ],
+            "properties": {
+              "fdi_number": {
+                "const": "48"
+              }
+            }
+          },
+          "minContains": 0,
+          "maxContains": 1
+        }
+      ]
+    },
+    "follow_ups": {
+      "type": "array",
+      "description": "L4 纵向随访级：按时间排列的多次随访",
+      "items": {
+        "type": "object",
+        "required": [
+          "follow_up_no",
+          "follow_up_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "follow_up_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "follow_up_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "follow_up_interval": {
+            "type": "string",
+            "enum": [
+              "1W",
+              "1M",
+              "3M",
+              "6M",
+              "12M",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "follow_up_outcome": {
+            "type": "string",
+            "enum": [
+              "NOT_RECORDED",
+              "IMPROVED",
+              "STABLE",
+              "WORSENED",
+              "LOST"
+            ]
+          },
+          "symptom_change": {
+            "type": "string",
+            "enum": [
+              "RESOLVED",
+              "REDUCED",
+              "UNCHANGED",
+              "WORSENED",
+              "NOT_RECORDED"
+            ]
+          },
+          "patient_compliance": {
+            "type": "string",
+            "enum": [
+              "GOOD",
+              "FAIR",
+              "POOR",
+              "NOT_RECORDED"
+            ]
+          },
+          "follow_up_note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.2"
+    },
+    "patient_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+    },
+    "encounter_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+    },
+    "legacy_v0_1": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created": {
+          "type": "string"
+        },
+        "updated": {
+          "type": "string"
+        },
+        "values": {
+          "type": "object"
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "values",
+        "photos"
+      ],
+      "additionalProperties": false,
+      "title": "V0.1 原始记录"
+    }
+  }
+}

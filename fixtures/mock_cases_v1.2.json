@@ -1,0 +1,1713 @@
+{
+  "_meta": {
+    "schema_version": "1.2",
+    "source": "mock_cases_v1.1.json",
+    "synthetic": true
+  },
+  "cases": [
+    {
+      "case_no": "OHAI-20261201-001",
+      "visit_date": "2026-11-20",
+      "case_status": "SAVED",
+      "patient": {
+        "patient_pseudonym": "PATIENT_A",
+        "age_group": "30_39",
+        "sex": "F",
+        "systemic": {
+          "systemic_disease_history": [
+            "NONE"
+          ],
+          "diabetes_status": "NO",
+          "hypertension": "NO",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "NONE"
+          ],
+          "smoking_status": "NEVER",
+          "alcohol_use": "NEVER"
+        },
+        "diet": {
+          "sugar_intake_frequency": "OCCASIONAL",
+          "acidic_drink_frequency": "RARELY",
+          "brushing_frequency": "TWICE_DAILY",
+          "brushing_method": "BASS",
+          "flossing": "DAILY"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": 1,
+            "saliva_ph": 6.8,
+            "buffering_capacity": "MEDIUM"
+          },
+          "xerostomia": "false"
+        }
+      },
+      "oral_exam": {
+        "chief_complaint": [
+          "MOCK: 右上后牙咬物时酸痛两周。"
+        ],
+        "objective_findings": "MOCK: 16 咬合面可见色素沉着及软化牙本质，探诊酸痛。",
+        "etiology_hypothesis": [
+          {
+            "hypothesis": "MOCK: 窝沟龋可能",
+            "basis": "MOCK: 咬合面色素沉着 + 探诊酸痛"
+          }
+        ],
+        "final_diagnosis": [
+          "DENTAL_CARIES"
+        ],
+        "occlusal_relationship": "CLASS_I",
+        "occlusal_contact_count": 12,
+        "premature_contact": "NORMAL",
+        "occlusal_interference": "NORMAL",
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": [
+          "NONE"
+        ],
+        "imaging_type": "PERIAPICAL",
+        "imaging_findings": "MOCK: 16 咬合面低密度影，未累及髓腔。",
+        "imaging_image_ref": "MOCK_IMG_HANDOFF.png",
+        "periodontal_bone_loss": "NONE",
+        "periapical_lesion": "NORMAL"
+      },
+      "teeth": [
+        {
+          "fdi_number": "16",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "ABNORMAL",
+              "type": "PIT_FISSURE",
+              "severity": "MODERATE"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          },
+          "surfaces": [
+            {
+              "surface_code": "O",
+              "surface_status": "ABNORMAL",
+              "surface_findings": [
+                "CARIES"
+              ]
+            }
+          ]
+        },
+        {
+          "fdi_number": "26",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        },
+        {
+          "fdi_number": "36",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        }
+      ],
+      "follow_ups": [
+        {
+          "follow_up_no": 1,
+          "follow_up_date": "2027-02-20",
+          "follow_up_interval": "3M",
+          "follow_up_outcome": "NOT_RECORDED"
+        }
+      ],
+      "schema_version": "1.2",
+      "patient_id": "P-OHAI-20261201-001",
+      "encounter_id": "E-OHAI-20261201-001"
+    },
+    {
+      "case_no": "OHAI-20261201-002",
+      "visit_date": "2026-11-21",
+      "case_status": "SAVED",
+      "patient": {
+        "patient_pseudonym": "PATIENT_B",
+        "age_group": "50_59",
+        "sex": "M",
+        "systemic": {
+          "systemic_disease_history": [
+            "DIABETES"
+          ],
+          "diabetes_status": "CONTROLLED",
+          "hypertension": "NO",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "NONE"
+          ],
+          "smoking_status": "CURRENT",
+          "alcohol_use": "NEVER"
+        },
+        "diet": {
+          "sugar_intake_frequency": "OCCASIONAL",
+          "acidic_drink_frequency": "RARELY",
+          "brushing_frequency": "ONCE_DAILY",
+          "brushing_method": "BASS",
+          "flossing": "NEVER"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": 0.7,
+            "saliva_ph": 6.8,
+            "buffering_capacity": "MEDIUM"
+          },
+          "xerostomia": "true"
+        }
+      },
+      "oral_exam": {
+        "chief_complaint": [
+          "MOCK: 刷牙出血、牙齿松动半年。"
+        ],
+        "objective_findings": "MOCK: 全口龈缘红肿，BOP(+)，PD 4-7mm，附着丧失 3-5mm。",
+        "etiology_hypothesis": [
+          {
+            "hypothesis": "MOCK: 牙周炎（糖尿病相关）",
+            "basis": "MOCK: 深牙周袋 + 糖尿病史"
+          }
+        ],
+        "final_diagnosis": [
+          "PERIODONTAL_DISEASE"
+        ],
+        "occlusal_relationship": "CLASS_I",
+        "occlusal_contact_count": 12,
+        "premature_contact": "NORMAL",
+        "occlusal_interference": "NORMAL",
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": [
+          "NONE"
+        ],
+        "imaging_type": "PANORAMIC",
+        "imaging_findings": "MOCK: 牙槽骨水平吸收达根长 1/2。",
+        "imaging_image_ref": "MOCK_IMG_HANDOFF.png",
+        "periodontal_bone_loss": "MODERATE",
+        "periapical_lesion": "NORMAL"
+      },
+      "teeth": [
+        {
+          "fdi_number": "36",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "ABNORMAL",
+              "probing_depth": 6.5,
+              "attachment_loss": 4,
+              "bleeding_on_probing": "ABNORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          },
+          "tooth_mobility": "I",
+          "furcation_involvement": "CLASS_I"
+        },
+        {
+          "fdi_number": "46",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "ABNORMAL",
+              "probing_depth": 5.5,
+              "attachment_loss": 3.5,
+              "bleeding_on_probing": "ABNORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          },
+          "tooth_mobility": "I"
+        }
+      ],
+      "follow_ups": [
+        {
+          "follow_up_no": 1,
+          "follow_up_date": "2026-12-21",
+          "follow_up_interval": "1M",
+          "follow_up_outcome": "NOT_RECORDED"
+        }
+      ],
+      "schema_version": "1.2",
+      "patient_id": "P-OHAI-20261201-002",
+      "encounter_id": "E-OHAI-20261201-002"
+    },
+    {
+      "case_no": "OHAI-20261201-003",
+      "visit_date": "2026-11-22",
+      "case_status": "SAVED",
+      "patient": {
+        "patient_pseudonym": "PATIENT_C",
+        "age_group": "20_29",
+        "sex": "F",
+        "systemic": {
+          "systemic_disease_history": [
+            "NONE"
+          ],
+          "diabetes_status": "NO",
+          "hypertension": "NO",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "NONE"
+          ],
+          "smoking_status": "NEVER",
+          "alcohol_use": "NEVER"
+        },
+        "diet": {
+          "sugar_intake_frequency": "OCCASIONAL",
+          "acidic_drink_frequency": "DAILY",
+          "brushing_frequency": "TWICE_DAILY",
+          "brushing_method": "BASS",
+          "flossing": "DAILY"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": 1,
+            "saliva_ph": 6.8,
+            "buffering_capacity": "MEDIUM"
+          },
+          "xerostomia": "false"
+        }
+      },
+      "oral_exam": {
+        "chief_complaint": [
+          "MOCK: 前牙遇冷刺激敏感，持续数秒。"
+        ],
+        "objective_findings": "MOCK: 14/24/34 颈部牙本质暴露，冷诊一过性敏感。",
+        "etiology_hypothesis": [
+          {
+            "hypothesis": "MOCK: 牙本质敏感",
+            "basis": "MOCK: 冷刺激一过性敏感 + 牙本质暴露"
+          }
+        ],
+        "final_diagnosis": [
+          "TOOTH_SENSITIVITY"
+        ],
+        "occlusal_relationship": "CLASS_I",
+        "occlusal_contact_count": 12,
+        "premature_contact": "NORMAL",
+        "occlusal_interference": "NORMAL",
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": [
+          "NONE"
+        ],
+        "imaging_type": "PERIAPICAL",
+        "imaging_findings": "MOCK: 虚构影像所见。",
+        "imaging_image_ref": "MOCK_IMG_HANDOFF.png",
+        "periodontal_bone_loss": "NONE",
+        "periapical_lesion": "NORMAL"
+      },
+      "teeth": [
+        {
+          "fdi_number": "14",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "ABNORMAL",
+              "trigger": "COLD",
+              "degree": "MODERATE"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        },
+        {
+          "fdi_number": "24",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "ABNORMAL",
+              "trigger": "COLD",
+              "degree": "MILD"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        }
+      ],
+      "follow_ups": [
+        {
+          "follow_up_no": 1,
+          "follow_up_date": "2027-02-22",
+          "follow_up_interval": "3M",
+          "follow_up_outcome": "NOT_RECORDED"
+        }
+      ],
+      "schema_version": "1.2",
+      "patient_id": "P-OHAI-20261201-003",
+      "encounter_id": "E-OHAI-20261201-003"
+    },
+    {
+      "case_no": "OHAI-20261201-004",
+      "visit_date": "2026-11-23",
+      "case_status": "SAVED",
+      "patient": {
+        "patient_pseudonym": "PATIENT_D",
+        "age_group": "60_69",
+        "sex": "M",
+        "systemic": {
+          "systemic_disease_history": [
+            "HYPERTENSION"
+          ],
+          "diabetes_status": "NO",
+          "hypertension": "CONTROLLED",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "NONE"
+          ],
+          "smoking_status": "NEVER",
+          "alcohol_use": "NEVER"
+        },
+        "diet": {
+          "sugar_intake_frequency": "OCCASIONAL",
+          "acidic_drink_frequency": "RARELY",
+          "brushing_frequency": "TWICE_DAILY",
+          "brushing_method": "HORIZONTAL",
+          "flossing": "NEVER"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": 1,
+            "saliva_ph": 6.8,
+            "buffering_capacity": "MEDIUM"
+          },
+          "xerostomia": "false"
+        }
+      },
+      "oral_exam": {
+        "chief_complaint": [
+          "MOCK: 后牙咬合痛伴食物嵌塞，牙龈出血。"
+        ],
+        "objective_findings": "MOCK: 16 龋坏深大，36/37 邻间隙食物嵌塞，全口 BOP(+)。",
+        "etiology_hypothesis": [
+          {
+            "hypothesis": "MOCK: 龋病合并牙周炎",
+            "basis": "MOCK: 深龋 + 牙周袋形成"
+          },
+          {
+            "hypothesis": "MOCK: 食物嵌塞与邻接不良相关",
+            "basis": "MOCK: 36/37 邻间隙增宽"
+          }
+        ],
+        "final_diagnosis": [
+          "DENTAL_CARIES",
+          "PERIODONTAL_DISEASE",
+          "FOOD_IMPACTION"
+        ],
+        "occlusal_relationship": "CLASS_I",
+        "occlusal_contact_count": 12,
+        "premature_contact": "NORMAL",
+        "occlusal_interference": "NORMAL",
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": [
+          "NONE"
+        ],
+        "imaging_type": "PANORAMIC",
+        "imaging_findings": "MOCK: 多发性龋损及牙槽骨吸收。",
+        "imaging_image_ref": "MOCK_IMG_HANDOFF.png",
+        "periodontal_bone_loss": "MODERATE",
+        "periapical_lesion": "NORMAL"
+      },
+      "teeth": [
+        {
+          "fdi_number": "16",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "ABNORMAL",
+              "type": "PIT_FISSURE",
+              "severity": "DEEP"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        },
+        {
+          "fdi_number": "36",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "ABNORMAL",
+              "type": "VERTICAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        },
+        {
+          "fdi_number": "37",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "ABNORMAL",
+              "probing_depth": 5.5,
+              "attachment_loss": 3,
+              "bleeding_on_probing": "ABNORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        }
+      ],
+      "follow_ups": [
+        {
+          "follow_up_no": 1,
+          "follow_up_date": "2026-12-23",
+          "follow_up_interval": "1M",
+          "follow_up_outcome": "NOT_RECORDED"
+        },
+        {
+          "follow_up_no": 2,
+          "follow_up_date": "2027-03-23",
+          "follow_up_interval": "3M",
+          "follow_up_outcome": "NOT_RECORDED"
+        }
+      ],
+      "schema_version": "1.2",
+      "patient_id": "P-OHAI-20261201-004",
+      "encounter_id": "E-OHAI-20261201-004"
+    },
+    {
+      "case_no": "OHAI-20261201-005",
+      "visit_date": "2026-11-24",
+      "case_status": "SAVED",
+      "patient": {
+        "patient_pseudonym": "PATIENT_E",
+        "age_group": "70_79",
+        "sex": "F",
+        "systemic": {
+          "systemic_disease_history": [
+            "OSTEOPOROSIS"
+          ],
+          "diabetes_status": "NO",
+          "hypertension": "NO",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "PENICILLIN_MOCK"
+          ],
+          "smoking_status": "NEVER",
+          "alcohol_use": "NEVER"
+        },
+        "diet": {
+          "sugar_intake_frequency": "OCCASIONAL",
+          "acidic_drink_frequency": "RARELY",
+          "brushing_frequency": "TWICE_DAILY",
+          "brushing_method": "BASS",
+          "flossing": "DAILY"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": 0.6,
+            "saliva_ph": 6.8,
+            "buffering_capacity": "LOW"
+          },
+          "xerostomia": "true"
+        }
+      },
+      "oral_exam": {
+        "chief_complaint": [
+          "MOCK: 前牙磨耗、多个后牙缺失、牙列不齐。"
+        ],
+        "objective_findings": "MOCK: 前牙切缘磨耗，46/36 缺失，下前牙拥挤。",
+        "etiology_hypothesis": [
+          {
+            "hypothesis": "MOCK: 磨耗与咬合创伤相关",
+            "basis": "MOCK: 前牙磨耗 + 早接触"
+          },
+          {
+            "hypothesis": "MOCK: 牙列不齐伴拥挤",
+            "basis": "MOCK: 下前牙拥挤 5mm"
+          }
+        ],
+        "final_diagnosis": [
+          "TOOTH_WEAR",
+          "TOOTH_LOSS",
+          "MALOCCLUSION"
+        ],
+        "occlusal_relationship": "CLASS_I",
+        "occlusal_contact_count": 12,
+        "premature_contact": "ABNORMAL",
+        "occlusal_interference": "ABNORMAL",
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": [
+          "NONE"
+        ],
+        "imaging_type": "CBCT",
+        "imaging_findings": "MOCK: 缺失牙区骨量评估。",
+        "imaging_image_ref": "MOCK_IMG_HANDOFF.png",
+        "periodontal_bone_loss": "NONE",
+        "periapical_lesion": "NORMAL"
+      },
+      "teeth": [
+        {
+          "fdi_number": "11",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "ABNORMAL",
+              "severity": "MODERATE",
+              "mechanism_hypotheses": [
+                {
+                  "mechanism": "ATTRITION",
+                  "basis": "V1.1 原磨损类型，依据待核实"
+                }
+              ]
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        },
+        {
+          "fdi_number": "46",
+          "tooth_status": "MISSING",
+          "findings": {
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "ABNORMAL",
+              "reason": "PERIODONTAL",
+              "prosthesis": "REMOVABLE"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          },
+          "history": {
+            "caries": {
+              "status": "NORMAL"
+            }
+          }
+        },
+        {
+          "fdi_number": "36",
+          "tooth_status": "MISSING",
+          "findings": {
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "ABNORMAL",
+              "reason": "CARIES",
+              "prosthesis": "NONE"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          },
+          "history": {
+            "caries": {
+              "status": "NORMAL"
+            }
+          }
+        },
+        {
+          "fdi_number": "32",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "ABNORMAL",
+              "angle_class": "CLASS_I",
+              "crowding": 5.5
+            }
+          }
+        }
+      ],
+      "follow_ups": [
+        {
+          "follow_up_no": 1,
+          "follow_up_date": "2027-05-24",
+          "follow_up_interval": "6M",
+          "follow_up_outcome": "NOT_RECORDED"
+        }
+      ],
+      "schema_version": "1.2",
+      "patient_id": "P-OHAI-20261201-005",
+      "encounter_id": "E-OHAI-20261201-005"
+    },
+    {
+      "case_no": "OHAI-20261201-006",
+      "visit_date": "2026-11-25",
+      "case_status": "SUBMITTED",
+      "patient": {
+        "patient_pseudonym": "PATIENT_F",
+        "age_group": "40_49",
+        "sex": "M",
+        "systemic": {
+          "systemic_disease_history": [
+            "DIABETES",
+            "HYPERTENSION"
+          ],
+          "diabetes_status": "UNCONTROLLED",
+          "hypertension": "NO",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "NONE"
+          ],
+          "smoking_status": "NEVER",
+          "alcohol_use": "NEVER"
+        },
+        "diet": {
+          "sugar_intake_frequency": "DAILY",
+          "acidic_drink_frequency": "RARELY",
+          "brushing_frequency": "ONCE_DAILY",
+          "brushing_method": "BASS",
+          "flossing": "DAILY"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": 1,
+            "saliva_ph": 6.8,
+            "buffering_capacity": "MEDIUM"
+          },
+          "xerostomia": "false"
+        }
+      },
+      "oral_exam": {
+        "chief_complaint": [
+          "MOCK: 全口多部位不适：龋坏、出血、敏感、嵌塞、磨耗。"
+        ],
+        "objective_findings": "MOCK: 多牙龋坏，牙周袋普遍 4-6mm，前牙敏感，后牙嵌塞与磨耗并存。",
+        "etiology_hypothesis": [
+          {
+            "hypothesis": "MOCK: 多因素共存（龋病 + 牙周病 + 咬合因素）",
+            "basis": "MOCK: 多部位客观所见"
+          }
+        ],
+        "final_diagnosis": [
+          "DENTAL_CARIES",
+          "PERIODONTAL_DISEASE",
+          "FOOD_IMPACTION",
+          "TOOTH_SENSITIVITY",
+          "TOOTH_WEAR"
+        ],
+        "occlusal_relationship": "CLASS_I",
+        "occlusal_contact_count": 12,
+        "premature_contact": "NORMAL",
+        "occlusal_interference": "NORMAL",
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": [
+          "NONE"
+        ],
+        "imaging_type": "PANORAMIC",
+        "imaging_findings": "MOCK: 广泛病变。",
+        "imaging_image_ref": "MOCK_IMG_HANDOFF.png",
+        "periodontal_bone_loss": "MODERATE",
+        "periapical_lesion": "NORMAL"
+      },
+      "teeth": [
+        {
+          "fdi_number": "16",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "ABNORMAL",
+              "type": "ROOT",
+              "severity": "MODERATE"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        },
+        {
+          "fdi_number": "26",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "ABNORMAL",
+              "probing_depth": 6,
+              "attachment_loss": 4,
+              "bleeding_on_probing": "ABNORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        },
+        {
+          "fdi_number": "36",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "ABNORMAL",
+              "type": "HORIZONTAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        },
+        {
+          "fdi_number": "14",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "ABNORMAL",
+              "trigger": "ACID",
+              "degree": "MODERATE"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        },
+        {
+          "fdi_number": "21",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "ABNORMAL",
+              "severity": "MODERATE",
+              "mechanism_hypotheses": [
+                {
+                  "mechanism": "ABRASION",
+                  "basis": "V1.1 原磨损类型，依据待核实"
+                }
+              ]
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          }
+        }
+      ],
+      "follow_ups": [
+        {
+          "follow_up_no": 1,
+          "follow_up_date": "2026-12-25",
+          "follow_up_interval": "1M",
+          "follow_up_outcome": "NOT_RECORDED"
+        },
+        {
+          "follow_up_no": 2,
+          "follow_up_date": "2027-01-25",
+          "follow_up_interval": "1M",
+          "follow_up_outcome": "NOT_RECORDED"
+        },
+        {
+          "follow_up_no": 3,
+          "follow_up_date": "2027-04-25",
+          "follow_up_interval": "3M",
+          "follow_up_outcome": "NOT_RECORDED"
+        }
+      ],
+      "schema_version": "1.2",
+      "patient_id": "P-OHAI-20261201-006",
+      "encounter_id": "E-OHAI-20261201-006"
+    },
+    {
+      "case_no": "OHAI-20261201-007",
+      "visit_date": "2026-11-26",
+      "case_status": "DRAFT",
+      "patient": {
+        "patient_pseudonym": "PATIENT_G",
+        "age_group": "10_19",
+        "sex": "M",
+        "systemic": {
+          "systemic_disease_history": [
+            "NONE"
+          ],
+          "diabetes_status": "NO",
+          "hypertension": "NO",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "NONE"
+          ],
+          "smoking_status": "NEVER",
+          "alcohol_use": "NEVER"
+        },
+        "diet": {
+          "sugar_intake_frequency": "OCCASIONAL",
+          "acidic_drink_frequency": "RARELY",
+          "brushing_frequency": "TWICE_DAILY",
+          "brushing_method": "BASS",
+          "flossing": "DAILY"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": 1,
+            "saliva_ph": 6.8,
+            "buffering_capacity": "MEDIUM"
+          },
+          "xerostomia": "false"
+        }
+      },
+      "oral_exam": {
+        "chief_complaint": [
+          "MOCK: 患者未描述明确主诉。"
+        ],
+        "objective_findings": "NOT_RECORDED",
+        "etiology_hypothesis": [],
+        "final_diagnosis": [
+          "NONE"
+        ],
+        "occlusal_relationship": "NOT_TESTED",
+        "occlusal_contact_count": null,
+        "premature_contact": "NOT_TESTED",
+        "occlusal_interference": "NOT_TESTED",
+        "masticatory_function": "NOT_TESTED",
+        "tmj_symptoms": [
+          "NONE"
+        ],
+        "imaging_type": "NOT_TESTED",
+        "imaging_findings": "NOT_RECORDED",
+        "imaging_image_ref": "NOT_APPLICABLE",
+        "periodontal_bone_loss": "NOT_TESTED",
+        "periapical_lesion": "NOT_TESTED"
+      },
+      "teeth": [
+        {
+          "fdi_number": "11",
+          "tooth_status": "NOT_TESTED",
+          "findings": {
+            "caries": {
+              "status": "NOT_TESTED"
+            },
+            "periodontal": {
+              "status": "NOT_TESTED"
+            },
+            "food_impaction": {
+              "status": "NOT_TESTED"
+            },
+            "sensitivity": {
+              "status": "NOT_TESTED"
+            },
+            "tooth_wear": {
+              "status": "NOT_TESTED"
+            },
+            "tooth_loss": {
+              "status": "NOT_TESTED"
+            },
+            "malocclusion": {
+              "status": "NOT_TESTED"
+            }
+          }
+        },
+        {
+          "fdi_number": "21",
+          "tooth_status": "NOT_TESTED",
+          "findings": {
+            "caries": {
+              "status": "UNKNOWN"
+            },
+            "periodontal": {
+              "status": "NOT_TESTED"
+            },
+            "food_impaction": {
+              "status": "NOT_TESTED"
+            },
+            "sensitivity": {
+              "status": "NOT_TESTED"
+            },
+            "tooth_wear": {
+              "status": "NOT_TESTED"
+            },
+            "tooth_loss": {
+              "status": "NOT_TESTED"
+            },
+            "malocclusion": {
+              "status": "NOT_TESTED"
+            }
+          }
+        }
+      ],
+      "follow_ups": [],
+      "schema_version": "1.2",
+      "patient_id": "P-OHAI-20261201-007",
+      "encounter_id": "E-OHAI-20261201-007"
+    },
+    {
+      "case_no": "OHAI-20261201-008",
+      "visit_date": "2026-11-27",
+      "case_status": "DRAFT",
+      "patient": {
+        "patient_pseudonym": "PATIENT_H",
+        "age_group": "30_39",
+        "sex": "F",
+        "systemic": {
+          "systemic_disease_history": [
+            "NONE"
+          ],
+          "diabetes_status": "NO",
+          "hypertension": "NO",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "NONE"
+          ],
+          "smoking_status": "NEVER",
+          "alcohol_use": "NEVER"
+        },
+        "diet": {
+          "sugar_intake_frequency": "OCCASIONAL",
+          "acidic_drink_frequency": "RARELY",
+          "brushing_frequency": "TWICE_DAILY",
+          "brushing_method": "BASS",
+          "flossing": "DAILY"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": null,
+            "saliva_ph": null,
+            "buffering_capacity": "NOT_TESTED"
+          },
+          "xerostomia": "UNKNOWN"
+        }
+      },
+      "oral_exam": {
+        "chief_complaint": [
+          "NOT_RECORDED"
+        ],
+        "objective_findings": "NOT_RECORDED",
+        "etiology_hypothesis": [],
+        "final_diagnosis": [
+          "NONE"
+        ],
+        "occlusal_relationship": "NOT_TESTED",
+        "occlusal_contact_count": null,
+        "premature_contact": "UNKNOWN",
+        "occlusal_interference": "UNKNOWN",
+        "masticatory_function": "NOT_TESTED",
+        "tmj_symptoms": [
+          "NONE"
+        ],
+        "imaging_type": "NOT_TESTED",
+        "imaging_findings": "NOT_RECORDED",
+        "imaging_image_ref": "NOT_APPLICABLE",
+        "periodontal_bone_loss": "NOT_TESTED",
+        "periapical_lesion": "UNKNOWN"
+      },
+      "teeth": [
+        {
+          "fdi_number": "16",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "ABNORMAL",
+              "type": "PIT_FISSURE",
+              "severity": "INITIAL"
+            },
+            "periodontal": {
+              "status": "NOT_TESTED"
+            },
+            "food_impaction": {
+              "status": "NOT_TESTED"
+            },
+            "sensitivity": {
+              "status": "UNKNOWN"
+            },
+            "tooth_wear": {
+              "status": "NOT_TESTED"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NOT_TESTED"
+            }
+          }
+        },
+        {
+          "fdi_number": "26",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NOT_TESTED"
+            },
+            "periodontal": {
+              "status": "NOT_TESTED"
+            },
+            "food_impaction": {
+              "status": "NOT_TESTED"
+            },
+            "sensitivity": {
+              "status": "NOT_TESTED"
+            },
+            "tooth_wear": {
+              "status": "NOT_TESTED"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NOT_TESTED"
+            }
+          }
+        }
+      ],
+      "follow_ups": [
+        {
+          "follow_up_no": 1,
+          "follow_up_date": "2027-02-27",
+          "follow_up_interval": "3M",
+          "follow_up_outcome": "NOT_RECORDED"
+        }
+      ],
+      "schema_version": "1.2",
+      "patient_id": "P-OHAI-20261201-008",
+      "encounter_id": "E-OHAI-20261201-008"
+    },
+    {
+      "case_no": "OHAI-20261201-009",
+      "visit_date": "2026-11-28",
+      "case_status": "SAVED",
+      "patient": {
+        "patient_pseudonym": "PATIENT_I",
+        "age_group": "10_19",
+        "sex": "F",
+        "systemic": {
+          "systemic_disease_history": [
+            "NONE"
+          ],
+          "diabetes_status": "NO",
+          "hypertension": "NO",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "NONE"
+          ],
+          "smoking_status": "NEVER",
+          "alcohol_use": "NEVER"
+        },
+        "diet": {
+          "sugar_intake_frequency": "OCCASIONAL",
+          "acidic_drink_frequency": "RARELY",
+          "brushing_frequency": "TWICE_DAILY",
+          "brushing_method": "BASS",
+          "flossing": "DAILY"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": 1,
+            "saliva_ph": 6.8,
+            "buffering_capacity": "MEDIUM"
+          },
+          "xerostomia": "false"
+        }
+      },
+      "oral_exam": {
+        "chief_complaint": [
+          "MOCK: 牙齿排列不齐，要求正畸评估。"
+        ],
+        "objective_findings": "MOCK: 上下牙列拥挤，安氏 II 类，覆盖 6mm。",
+        "etiology_hypothesis": [
+          {
+            "hypothesis": "MOCK: 安氏 II 类错颌伴拥挤",
+            "basis": "MOCK: 磨牙远中关系 + 前牙拥挤"
+          }
+        ],
+        "final_diagnosis": [
+          "MALOCCLUSION"
+        ],
+        "occlusal_relationship": "CLASS_II",
+        "occlusal_contact_count": 12,
+        "premature_contact": "ABNORMAL",
+        "occlusal_interference": "NORMAL",
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": [
+          "NONE"
+        ],
+        "imaging_type": "PERIAPICAL",
+        "imaging_findings": "MOCK: 虚构影像所见。",
+        "imaging_image_ref": "MOCK_IMG_HANDOFF.png",
+        "periodontal_bone_loss": "NONE",
+        "periapical_lesion": "NORMAL"
+      },
+      "teeth": [
+        {
+          "fdi_number": "11",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "ABNORMAL",
+              "angle_class": "CLASS_II",
+              "crowding": 4.5
+            }
+          }
+        },
+        {
+          "fdi_number": "12",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "ABNORMAL",
+              "angle_class": "CLASS_II",
+              "crowding": 4.5
+            }
+          }
+        },
+        {
+          "fdi_number": "21",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "ABNORMAL",
+              "angle_class": "CLASS_II",
+              "crowding": 4.5
+            }
+          }
+        }
+      ],
+      "follow_ups": [
+        {
+          "follow_up_no": 1,
+          "follow_up_date": "2027-11-28",
+          "follow_up_interval": "12M",
+          "follow_up_outcome": "NOT_RECORDED"
+        }
+      ],
+      "schema_version": "1.2",
+      "patient_id": "P-OHAI-20261201-009",
+      "encounter_id": "E-OHAI-20261201-009"
+    },
+    {
+      "case_no": "OHAI-20261201-010",
+      "visit_date": "2026-11-29",
+      "case_status": "SUBMITTED",
+      "patient": {
+        "patient_pseudonym": "PATIENT_J",
+        "age_group": "40_49",
+        "sex": "M",
+        "systemic": {
+          "systemic_disease_history": [
+            "NONE"
+          ],
+          "diabetes_status": "NO",
+          "hypertension": "NO",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "NONE"
+          ],
+          "smoking_status": "NEVER",
+          "alcohol_use": "NEVER"
+        },
+        "diet": {
+          "sugar_intake_frequency": "OCCASIONAL",
+          "acidic_drink_frequency": "RARELY",
+          "brushing_frequency": "TWICE_DAILY",
+          "brushing_method": "BASS",
+          "flossing": "DAILY"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": 1,
+            "saliva_ph": 6.8,
+            "buffering_capacity": "MEDIUM"
+          },
+          "xerostomia": "false"
+        }
+      },
+      "oral_exam": {
+        "chief_complaint": [
+          "MOCK: 多个牙面龋坏及充填体边缘不密合。"
+        ],
+        "objective_findings": "MOCK: 16 多牙面龋损，26 远中充填体悬突伴嵌塞。",
+        "etiology_hypothesis": [
+          {
+            "hypothesis": "MOCK: 多牙面龋病伴修复体并发症",
+            "basis": "MOCK: 多牙面龋损 + 充填体悬突"
+          }
+        ],
+        "final_diagnosis": [
+          "DENTAL_CARIES",
+          "FOOD_IMPACTION"
+        ],
+        "occlusal_relationship": "CLASS_I",
+        "occlusal_contact_count": 12,
+        "premature_contact": "NORMAL",
+        "occlusal_interference": "NORMAL",
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": [
+          "NONE"
+        ],
+        "imaging_type": "PERIAPICAL",
+        "imaging_findings": "MOCK: 16 多牙面低密度影。",
+        "imaging_image_ref": "MOCK_IMG_HANDOFF.png",
+        "periodontal_bone_loss": "NONE",
+        "periapical_lesion": "NORMAL"
+      },
+      "teeth": [
+        {
+          "fdi_number": "16",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "ABNORMAL",
+              "type": "SMOOTH",
+              "severity": "MODERATE"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "NORMAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          },
+          "surfaces": [
+            {
+              "surface_code": "O",
+              "surface_status": "ABNORMAL",
+              "surface_findings": [
+                "CARIES"
+              ]
+            },
+            {
+              "surface_code": "M",
+              "surface_status": "ABNORMAL",
+              "surface_findings": [
+                "CARIES"
+              ]
+            },
+            {
+              "surface_code": "D",
+              "surface_status": "NORMAL",
+              "surface_findings": []
+            }
+          ]
+        },
+        {
+          "fdi_number": "26",
+          "tooth_status": "PRESENT",
+          "findings": {
+            "caries": {
+              "status": "NORMAL"
+            },
+            "periodontal": {
+              "status": "NORMAL"
+            },
+            "food_impaction": {
+              "status": "ABNORMAL",
+              "type": "VERTICAL"
+            },
+            "sensitivity": {
+              "status": "NORMAL"
+            },
+            "tooth_wear": {
+              "status": "NORMAL"
+            },
+            "tooth_loss": {
+              "status": "NORMAL"
+            },
+            "malocclusion": {
+              "status": "NORMAL"
+            }
+          },
+          "surfaces": [
+            {
+              "surface_code": "D",
+              "surface_status": "ABNORMAL",
+              "surface_findings": [
+                "FILLING"
+              ]
+            }
+          ]
+        }
+      ],
+      "follow_ups": [
+        {
+          "follow_up_no": 1,
+          "follow_up_date": "2026-12-29",
+          "follow_up_interval": "1M",
+          "follow_up_outcome": "NOT_RECORDED"
+        },
+        {
+          "follow_up_no": 2,
+          "follow_up_date": "2027-03-29",
+          "follow_up_interval": "3M",
+          "follow_up_outcome": "NOT_RECORDED"
+        }
+      ],
+      "schema_version": "1.2",
+      "patient_id": "P-OHAI-20261201-010",
+      "encounter_id": "E-OHAI-20261201-010"
+    }
+  ]
+}
